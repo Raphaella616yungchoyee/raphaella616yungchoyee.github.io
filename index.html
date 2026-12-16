@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100f19">
+<title>AURA · Joey Yung</title>
+<style>
+:root{--bg:#100f19;--gold:#e8d5a5;--muted:#b8b2c2;--line:#ffffff20}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100%;background:radial-gradient(ellipse at 50% -10%,#67536d 0,#282333 34%,#100f19 76%);color:#f8f5f1;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:110px;overflow-x:hidden}
+.wrap{max-width:520px;margin:0 auto;padding:22px 16px 40px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:10px;letter-spacing:3px;gap:8px}
+.pill{border:1px solid #e8d5a566;border-radius:30px;padding:5px 9px;letter-spacing:1px;white-space:nowrap}
+.hero{text-align:center;padding:30px 4px 22px}
+.eyebrow{font-size:9px;letter-spacing:5px;color:var(--gold)}
+h1{font-family:Georgia,serif;font-size:54px;letter-spacing:6px;font-weight:400;margin:8px 0 0;text-shadow:0 0 28px #e8d5a555}
+.sub{font-size:11px;letter-spacing:4px;color:#e9dfd3;margin-top:2px}
+.artist{font-size:22px;letter-spacing:4px;margin:20px 0 4px;font-weight:500}
+.eng{font-family:Georgia,serif;font-size:11px;letter-spacing:4px;color:var(--muted)}
+.glow{height:1px;width:60%;margin:22px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.intro{font-size:12px;line-height:1.85;color:#d7d0dc;max-width:340px;margin:0 auto}
+.section{margin-top:22px}
+.label{font-size:9px;letter-spacing:3px;color:var(--gold);margin:0 0 12px}
+.track{display:flex;gap:12px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:16px;background:#ffffff0b;margin:9px 0}
+.art{width:50px;height:50px;flex:none;border-radius:12px;background:linear-gradient(145deg,#cbb38a,#765e78 58%,#282334);display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:23px}
+.trackinfo{min-width:0;flex:1}
+.trackname{font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.trackmeta{font-size:10px;color:var(--muted);margin-top:4px}
+.play{border:1px solid #e8d5a588;border-radius:30px;padding:7px 9px;color:var(--gold);font-size:11px;background:transparent;white-space:nowrap;cursor:pointer}
+.memory{border:1px solid var(--line);border-radius:16px;padding:15px;background:linear-gradient(135deg,#ffffff12,#ffffff05)}
+.memory h2{font-family:Georgia,serif;font-size:18px;font-weight:400;margin:0 0 7px;color:var(--gold)}
+.memory p{font-size:12px;line-height:1.85;color:#d1cbd5;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.chip{font-size:11px;border:1px solid #e8d5a544;border-radius:20px;padding:6px 9px;color:#e8dfd1}
+.quote{text-align:center;font-family:Georgia,serif;color:var(--gold);font-size:16px;line-height:1.8;padding:22px 6px 6px}
+.quote small{display:block;font-family:inherit;font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:7px}
+.footer{text-align:center;color:#8f8799;font-size:10px;letter-spacing:1px;margin-top:24px;line-height:1.75}
+.modal{position:fixed;inset:0;background:#090811ef;display:flex;align-items:center;justify-content:center;padding:20px;z-index:30;text-align:center}
+.modal.hidden{display:none}
+.intro-card{width:min(420px,100%);border:1px solid #e8d5a577;border-radius:22px;padding:28px 20px;background:radial-gradient(ellipse at 50% 0%,#69536f,#211d2c 65%,#15131e);box-shadow:0 18px 70px #000b}
+.intro-card .mini{font-size:10px;letter-spacing:5px;color:var(--gold)}
+.intro-card h2{font:400 40px Georgia,serif;letter-spacing:6px;margin:10px 0 4px;color:#fff}
+.intro-card p{font-size:12px;line-height:1.85;color:#d7d0dc;margin:8px 0 20px}
+.start{border:1px solid var(--gold);border-radius:40px;padding:12px 22px;background:linear-gradient(120deg,#e8d5a5,#b99873);color:#211a25;font-weight:650;letter-spacing:1px;font-size:13px;cursor:pointer}
+.player{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#171420ed;border-top:1px solid #e8d5a555;backdrop-filter:blur(14px);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+.player button{border:1px solid #e8d5a577;border-radius:50%;width:36px;height:36px;background:#ffffff0b;color:var(--gold);font-size:14px;flex:none;cursor:pointer}
+.now{min-width:0;flex:1}
+.now strong{display:block;color:#f8f5f1;font-size:11px;font-weight:600}
+.now small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.volume{width:72px;accent-color:var(--gold)}
+.sheet{width:min(520px,100%);border:1px solid #e8d5a555;border-radius:20px;background:linear-gradient(160deg,#332b3d,#171520 75%);padding:18px;box-shadow:0 18px 70px #0009}
+.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet h2{font-family:Georgia,serif;color:var(--gold);font-size:20px;font-weight:400;margin:0}
+.close{background:none;border:1px solid #ffffff44;color:#eee;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer}
+.selected{font-size:12px;color:var(--muted);margin:8px 0 14px}
+.platforms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.platform{display:block;text-align:center;text-decoration:none;color:#f8f5f1;border:1px solid #e8d5a544;border-radius:13px;padding:12px 8px;background:#ffffff0b;font-size:13px}
+.platform span{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.note{font-size:10px;color:#a9a1b1;line-height:1.75;margin:12px 2px 0}
+a:focus,button:focus{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span>JOEY YUNG · MUSIC TRIBUTE</span><span class="pill">NFC FAN PROJECT</span></div>
+  <header class="hero">
+    <div class="eyebrow">A NEW LIGHT · A SHARED MOMENT</div>
+    <h1>AURA</h1>
+    <div class="sub">容祖儿 · 演唱会应援音乐卡</div>
+    <div class="artist">容祖儿</div>
+    <div class="eng">JOEY YUNG</div>
+    <div class="glow"></div>
+    <p class="intro">一首歌，可以陪我们走过很多年。<br>这一束光，来自舞台，也来自每一位一直同行的你。<br>谢谢你，和祖儿一起把音乐唱成回忆。</p>
+  </header>
+  <section class="section">
+    <p class="label">01 / JOEY'S GOLDEN COLLECTION</p>
+    <div class="memory" style="margin-bottom:14px">
+      <h2>祖儿金曲珍藏 · 20 SONGS</h2>
+      <p>从经典情歌到舞台热曲，挑一首此刻最想分享的 Joey Yung。</p>
+    </div>
+    <div id="songList"></div>
+  </section>
+  <section class="section">
+    <p class="label">02 / THROUGH THE YEARS</p>
+    <div class="memory">
+      <h2>每一个舞台，都是一段共同记忆</h2>
+      <p>从《Show Up!》《Reflection of Joey's Live》《StarLight》《Number 6》《1314》，到《Pretty Crazy》与《JOEY · MY SECRET · LIVE》，每一次登台，都留下属于祖儿与歌迷的闪耀时刻。</p>
+      <div class="chips">
+        <span class="chip">StarLight · 逃</span><span class="chip">Number 6 · 空港</span>
+        <span class="chip">1314</span><span class="chip">Pretty Crazy</span>
+        <span class="chip">My Secret · Live</span><span class="chip">Eternity</span>
+      </div>
+      <p style="margin-top:13px">那些大合唱、那些热泪、那些全场一起发光的瞬间，都是我们珍藏的回忆。</p>
+    </div>
+  </section>
+  <section class="section">
+    <p class="label">03 / THE MEANING OF AURA</p>
+    <div class="memory">
+      <h2>台上台下，彼此照亮</h2>
+      <p>音乐陪伴我们走过成长、感情、失落与快乐；而歌迷多年来的掌声与支持，也成为舞台继续向前的力量。AURA，是音乐、时间与陪伴交织而成的光。</p>
+    </div>
+  </section>
+  <div class="quote">“愿每一道微光，都能被看见。”<small>WITH LOVE · FOR JOEY</small></div>
+  <div class="footer">本页面为歌迷个人制作的非官方应援作品<br>歌曲播放及分享请确保拥有相应使用授权。<br>FOR THE MUSIC, FOR THE MOMENTS, FOR JOEY.</div>
+</main>
+<div class="modal" id="welcome">
+  <div class="intro-card">
+    <div class="mini">A NEW LIGHT · A SHARED MOMENT</div>
+    <h2>AURA</h2>
+    <p>主题曲 · Boom Boom Bak<br>容祖儿 JOEY YUNG</p>
+    <button class="start" id="startMusic">▶ 开启 AURA 音乐体验</button>
+    <p style="font-size:10px;margin:14px 0 0;color:#aaa1b2">轻触开启音乐 · 音乐可随时暂停</p>
+  </div>
+</div>
+<div class="player" aria-label="背景音乐播放器">
+  <button id="toggleMusic" type="button" aria-label="播放或暂停">▶</button>
+  <div class="now"><strong>BOOM BOOM BAK</strong><small>容祖儿 · AURA THEME SONG</small></div>
+  <label style="font-size:10px;color:#b8b2c2" for="volume">音量</label>
+  <input class="volume" id="volume" type="range" min="0" max="1" step="0.05" value="0.4">
+</div>
+<div class="modal hidden" id="platformModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <div class="sheethead"><h2 id="modalTitle">选择音乐平台</h2><button class="close" id="closeModal" aria-label="关闭">×</button></div>
+    <div class="selected" id="selectedSong">正在选择歌曲</div>
+    <div class="platforms" id="platformLinks"></div>
+    <p class="note">页面会打开该平台的歌曲搜索结果。若手机已安装对应 App，系统可能会询问是否使用 App 打开；否则可继续使用网页版。不同手机和地区的跳转表现可能不同。</p>
+  </div>
+</div>
+<audio id="themeAudio" src="bgm.mp3" preload="auto" loop playsinline></audio>
+<script>
+const songs = [
+  ["Boom Boom Bak","AURA 主题曲 · 演唱会气氛担当","✦"],
+  ["东京人寿","近年人气作品","☼"],
+  ["阳光普照","温暖明亮的旋律","☀"],
+  ["我的骄傲","经典代表作","♛"],
+  ["心淡","Joey 经典情歌","♡"],
+  ["习惯失恋","粤语情歌代表作","♫"],
+  ["溶","值得细味的作品","∞"],
+  ["痛爱","经典必听","♥"],
+  ["16号爱人","深情代表作","16"],
+  ["怯","早期经典作品","♪"],
+  ["搜神记","节奏鲜明的舞台热曲","✧"],
+  ["花千树","旋律与情感兼备","❀"],
+  ["天窗","细腻动人的情歌","▱"],
+  ["逃","StarLight 舞台记忆","↗"],
+  ["黄色大门","歌迷珍藏作品","▣"],
+  ["世上只有","温暖感人的作品","♡"],
+  ["争气","充满力量的作品","⚡"],
+  ["逃避你","早期经典情歌","◇"],
+  ["烟霞","耐听的粤语作品","☁"],
+  ["连续剧","经典粤语作品","▤"]
+];
+const platforms = [
+  {name:"QQ 音乐",sub:"QQ Music",url:q=>`https://y.qq.com/n/ryqq/search?w=${encodeURIComponent(q+" 容祖儿")}`},
+  {name:"网易云音乐",sub:"NetEase Cloud Music",url:q=>`https://music.163.com/#/search/m/?s=${encodeURIComponent(q+" 容祖儿")}`},
+  {name:"酷狗音乐",sub:"KuGou",url:q=>`https://www.kugou.com/yy/html/search.html#searchType=song&searchKey=${encodeURIComponent(q+" 容祖儿")}`},
+  {name:"酷我音乐",sub:"Kuwo",url:q=>`https://www.kuwo.cn/search/list?key=${encodeURIComponent(q+" 容祖儿")}`},
+  {name:"Apple Music",sub:"Apple Music",url:q=>`https://music.apple.com/search?term=${encodeURIComponent(q+" Joey Yung")}`},
+  {name:"Spotify",sub:"Spotify",url:q=>`https://open.spotify.com/search/${encodeURIComponent(q+" Joey Yung")}`}
+];
+const list=document.getElementById("songList");
+const modal=document.getElementById("platformModal");
+const selectedSong=document.getElementById("selectedSong");
+const platformLinks=document.getElementById("platformLinks");
+const audio=document.getElementById("themeAudio");
+const toggle=document.getElementById("toggleMusic");
+const welcome=document.getElementById("welcome");
+songs.forEach((song,index)=>{
+  const [name,desc,symbol]=song;
+  const card=document.createElement("div"); card.className="track";
+  const art=document.createElement("div"); art.className="art"; art.textContent=symbol; art.setAttribute("aria-hidden","true");
+  const info=document.createElement("div"); info.className="trackinfo";
+  const title=document.createElement("div"); title.className="trackname"; title.textContent=`${index+1}. ${name}`;
+  const meta=document.createElement("div"); meta.className="trackmeta"; meta.textContent=`容祖儿 · Joey Yung · ${desc}`;
+  info.append(title,meta);
+  const button=document.createElement("button"); button.className="play"; button.type="button"; button.textContent="选择平台 ↗";
+  button.addEventListener("click",()=>openPlatforms(name));
+  card.append(art,info,button); list.appendChild(card);
+});
+const startBtn=document.getElementById("startMusic");
+async function playMusic(){
+  if(audio.readyState<3){startBtn.textContent="音乐加载中…";startBtn.disabled=true}
+  try{await audio.play();toggle.textContent="Ⅱ";welcome.classList.add("hidden")}
+  catch(e){toggle.textContent="▶";welcome.classList.add("hidden");alert("音乐暂时没加载出来，可以先浏览页面，稍后轻触底部 ▶ 再试。")}
+  finally{startBtn.textContent="▶ 开启 AURA 音乐体验";startBtn.disabled=false}
+}
+function pauseMusic(){audio.pause();toggle.textContent="▶"}
+startBtn.addEventListener("click",playMusic);
+toggle.addEventListener("click",()=>audio.paused?playMusic():pauseMusic());
+document.getElementById("volume").addEventListener("input",e=>audio.volume=Number(e.target.value));
+audio.volume=0.4;
+audio.addEventListener("play",()=>toggle.textContent="Ⅱ");
+audio.addEventListener("pause",()=>toggle.textContent="▶");
+function openPlatforms(song){
+  selectedSong.textContent=`正在选择：${song} · 容祖儿`;
+  platformLinks.innerHTML="";
+  platforms.forEach(p=>{
+    const a=document.createElement("a");a.className="platform";a.href=p.url(song);a.target="_blank";a.rel="noopener noreferrer";
+    const span=document.createElement("span");span.textContent=p.sub;
+    a.append(document.createTextNode(p.name),span);platformLinks.appendChild(a);
+  });
+  modal.classList.remove("hidden");
+}
+function closePlatforms(){modal.classList.add("hidden")}
+document.getElementById("closeModal").addEventListener("click",closePlatforms);
+modal.addEventListener("click",e=>{if(e.target===modal)closePlatforms()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePlatforms()});
+</script>
+</body>
+</html>
