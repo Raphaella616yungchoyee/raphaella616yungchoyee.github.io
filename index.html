@@ -76,7 +76,7 @@ a:focus,button:focus{outline:2px solid var(--gold);outline-offset:3px}
   <section class="section">
     <p class="label">01 / JOEY'S GOLDEN COLLECTION</p>
     <div class="memory" style="margin-bottom:14px">
-      <h2>祖儿金曲珍藏 · 20 SONGS</h2>
+      <h2>祖儿金曲珍藏 · 21 SONGS</h2>
       <p>从经典情歌到舞台热曲，挑一首此刻最想分享的 Joey Yung。</p>
     </div>
     <div id="songList"></div>
@@ -124,7 +124,7 @@ a:focus,button:focus{outline:2px solid var(--gold);outline-offset:3px}
     <div class="sheethead"><h2 id="modalTitle">选择音乐平台</h2><button class="close" id="closeModal" aria-label="关闭">×</button></div>
     <div class="selected" id="selectedSong">正在选择歌曲</div>
     <div class="platforms" id="platformLinks"></div>
-    <p class="note">页面会打开该平台的歌曲搜索结果。若手机已安装对应 App，系统可能会询问是否使用 App 打开；否则可继续使用网页版。不同手机和地区的跳转表现可能不同。</p>
+    <p class="note" id="platformNote" hidden></p>
   </div>
 </div>
 <audio id="themeAudio" src="bgm.mp3" preload="auto" loop playsinline></audio>
@@ -133,6 +133,7 @@ const songs = [
   ["Boom Boom Bak","AURA 主题曲 · 演唱会气氛担当","✦"],
   ["东京人寿","近年人气作品","☼"],
   ["阳光普照","温暖明亮的旋律","☀"],
+  ["等等等等","2026 全新单曲 · 与 Pandora 合作","⏸"],
   ["我的骄傲","经典代表作","♛"],
   ["心淡","Joey 经典情歌","♡"],
   ["习惯失恋","粤语情歌代表作","♫"],
@@ -151,14 +152,25 @@ const songs = [
   ["烟霞","耐听的粤语作品","☁"],
   ["连续剧","经典粤语作品","▤"]
 ];
+const songIds={"Boom Boom Bak":{"a":"hk/album/boom-boom-bak/6846750291?i=6846750293","n":3473193825,"q":"0026fhIq4etkZA","y":"66Q8MU9Kc_E"},"东京人寿":{"a":"hk/album/%E6%9D%B1%E4%BA%AC%E4%BA%BA%E5%A3%BD/1594495552?i=1594495560","n":1498271589,"q":"002jl8Sb2WDovE","y":"OVuXyzS2_og"},"阳光普照":{"a":"hk/album/%E9%99%BD%E5%85%89%E6%99%AE%E7%85%A7/6813529287?i=6813529292","n":3438196330,"q":"001VAIYk4V5WEo","y":"WZZPTi_zSsU"},"我的骄傲":{"a":"hk/album/%E6%88%91%E7%9A%84%E9%A9%95%E5%82%B2/535806546?i=535819996","n":288093,"q":"003HWlwM3vdzWB","y":"ZrwW1cdW27Y"},"心淡":{"a":"hk/album/%E5%BF%83%E6%B7%A1/542187857?i=542187969","n":288086,"q":"000ZdefE3ZQLlu","y":"EhGC5mB0xEw"},"习惯失恋":{"a":"hk/album/%E7%BF%92%E6%85%A3%E5%A4%B1%E6%88%80/542187857?i=542187860","n":288075,"q":"001pqziT2xshtK","y":"wph4ZjG_vh0"},"溶":{"a":"hk/album/%E6%BA%B6/542215963?i=542215965","n":287840,"q":"004X37WH38xnTI"},"痛爱":{"a":"hk/album/%E7%97%9B%E6%84%9B/536189558?i=536189566","n":287705,"q":"003qtz3b4c3es5","y":"8k2Ew-01lM4"},"16号爱人":{"a":"hk/album/16%E8%99%9F%E6%84%9B%E4%BA%BA/542212024?i=542212256","n":287011,"q":"004e25p541tmXZ","y":"UYQKFB7iplw"},"怯":{"a":"hk/album/%E6%80%AF/542189728?i=542189816","n":288145,"q":"000xhUmG2Gja2B","y":"MXaiSHGc1nY"},"搜神记":{"a":"hk/album/%E6%90%9C%E7%A5%9E%E8%A8%98/756564625?i=756564638","n":286912,"q":"003zhqVg0CGCuN","y":"82JTXd2ngrw"},"花千树":{"a":"hk/album/%E8%8A%B1%E5%8D%83%E6%A8%B9/756564625?i=756564633","n":286713,"q":"000ikOKF2hzByF","y":"IyftHY_Pqyg"},"天窗":{"a":"hk/album/%E5%A4%A9%E7%AA%97/672646426?i=672646527","n":27583590,"q":"0002c4wZ3J0RhZ","y":"bgBPTbqsr8c"},"逃":{"a":"hk/album/%E9%80%83/541942597?i=541942601","n":28234306,"q":"004bf2DF3FmkZG","y":"FxivscHx49U"},"黄色大门":{"a":"hk/album/%E9%BB%83%E8%89%B2%E5%A4%A7%E9%96%80/756564625?i=756564641","n":287284,"q":"0027zPfV4gDBpQ","y":"8ukzkoMUvxo"},"世上只有":{"a":"hk/album/%E4%B8%96%E4%B8%8A%E5%8F%AA%E6%9C%89/535806546?i=535820098","n":287671,"q":"000VfGbC0aBRVH","y":"Ro-xmnaa6Yo"},"争气":{"a":"hk/album/%E7%88%AD%E6%B0%A3/535806546?i=535806705","n":288133,"q":"002c75KD4DvZCX","y":"eReLDw0Pm9k"},"逃避你":{"a":"hk/album/%E9%80%83%E9%81%BF%E4%BD%A0/536189558?i=536189667","n":288169,"q":"0042dNiw37uFpk","y":"zeBrJEnB_DI"},"烟霞":{"a":"hk/album/%E7%85%99%E9%9C%9E/542212024?i=542212264","n":287744,"q":"002BdYFT0uEEWt","y":"yOHFbu_NJmk"},"连续剧":{"a":"hk/album/%E9%80%A3%E7%BA%8C%E5%8A%87-%E5%8A%87%E9%9B%86-on-call-36-%E5%B0%8F%E6%99%82-%E4%B8%BB%E9%A1%8C%E6%9B%B2/6812999551?i=6812999553","n":27511754,"q":"004XlN4r3IRZYE","y":"RREjeBUePjY"},"等等等等":{"a":"hk/album/%E7%AD%89%E7%AD%89%E7%AD%89%E7%AD%89/6796697720?i=6796697722","n":3414534371,"q":"0027Csmb36KrBI","y":"U-TDs9JqvBQ"}};
+const qqApp=mid=>"qqmusic://qq.com/media/playSonglist?p="+encodeURIComponent(JSON.stringify({song:[{type:"0",songmid:mid}],action:"play"}));
 const platforms = [
-  {name:"QQ 音乐",sub:"QQ Music",url:q=>`https://y.qq.com/n/ryqq/search?w=${encodeURIComponent(q+" 容祖儿")}`},
-  {name:"网易云音乐",sub:"NetEase Cloud Music",url:q=>`https://music.163.com/#/search/m/?s=${encodeURIComponent(q+" 容祖儿")}`},
-  {name:"酷狗音乐",sub:"KuGou",url:q=>`https://www.kugou.com/yy/html/search.html#searchType=song&searchKey=${encodeURIComponent(q+" 容祖儿")}`},
-  {name:"酷我音乐",sub:"Kuwo",url:q=>`https://www.kuwo.cn/search/list?key=${encodeURIComponent(q+" 容祖儿")}`},
-  {name:"Apple Music",sub:"Apple Music",url:q=>`https://music.apple.com/search?term=${encodeURIComponent(q+" Joey Yung")}`},
-  {name:"Spotify",sub:"Spotify",url:q=>`https://open.spotify.com/search/${encodeURIComponent(q+" Joey Yung")}`}
+  {name:"QQ 音乐",sub:"QQ Music · App",app:(q,id)=>id&&qqApp(id.q),url:(q,id)=>id?`https://y.qq.com/n/ryqq/songDetail/${id.q}`:`https://y.qq.com/n/ryqq/search?w=${encodeURIComponent(q+" 容祖儿")}`},
+  {name:"网易云音乐",sub:"NetEase · App",app:(q,id)=>id&&`orpheus://song/${id.n}`,url:(q,id)=>id?`https://music.163.com/m/song?id=${id.n}`:`https://music.163.com/#/search/m/?s=${encodeURIComponent(q+" 容祖儿")}`},
+  {name:"Apple Music",sub:"Apple Music · App",url:(q,id)=>id?`https://music.apple.com/${id.a}`:`https://music.apple.com/search?term=${encodeURIComponent(q+" Joey Yung")}`},
+  {name:"Spotify",sub:"Spotify · App",app:q=>"spotify:search:"+encodeURIComponent(q+" Joey Yung"),url:q=>`https://open.spotify.com/search/${encodeURIComponent(q+" Joey Yung")}`},
+  {name:"酷狗音乐",sub:"KuGou · 网页",url:q=>`https://www.kugou.com/yy/html/search.html#searchType=song&searchKey=${encodeURIComponent(q+" 容祖儿")}`},
+  {name:"YouTube Music",sub:"YouTube Music · App",url:(q,id)=>id&&id.y?`https://music.youtube.com/watch?v=${id.y}`:`https://music.youtube.com/search?q=${encodeURIComponent(q+" 容祖儿")}`}
 ];
+const inWeChat=/MicroMessenger/i.test(navigator.userAgent);
+let appTimer=null;
+function openApp(appUrl,webUrl){
+  clearTimeout(appTimer);
+  const t0=Date.now();
+  appTimer=setTimeout(()=>{if(!document.hidden&&Date.now()-t0<2600)window.location.href=webUrl},1800);
+  window.location.href=appUrl;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(appTimer)});
 const list=document.getElementById("songList");
 const modal=document.getElementById("platformModal");
 const selectedSong=document.getElementById("selectedSong");
@@ -194,9 +206,13 @@ audio.addEventListener("play",()=>toggle.textContent="Ⅱ");
 audio.addEventListener("pause",()=>toggle.textContent="▶");
 function openPlatforms(song){
   selectedSong.textContent=`正在选择：${song} · 容祖儿`;
+  if(inWeChat){const n=document.getElementById("platformNote");n.hidden=false;n.textContent="现在是在微信里打开的，微信不允许跳转到其他 App。请点右上角「···」，选「在浏览器打开」，再点这里就能直接打开 App。"}
   platformLinks.innerHTML="";
+  const id=songIds[song];
   platforms.forEach(p=>{
-    const a=document.createElement("a");a.className="platform";a.href=p.url(song);a.target="_blank";a.rel="noopener noreferrer";
+    const a=document.createElement("a");a.className="platform";a.href=p.url(song,id);a.target="_blank";a.rel="noopener noreferrer";
+    const appUrl=p.app&&p.app(song,id);
+    if(appUrl&&!inWeChat)a.addEventListener("click",e=>{e.preventDefault();audio.pause();toggle.textContent="▶";openApp(appUrl,a.href)});
     const span=document.createElement("span");span.textContent=p.sub;
     a.append(document.createTextNode(p.name),span);platformLinks.appendChild(a);
   });
